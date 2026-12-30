@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>THE NEXT VERSION — まだ知らない自分に出会う100日間</title>
+<style>
+:root{
+  --bg:#070b16; --bg2:#0b1120; --panel:rgba(18,26,46,.82); --panel2:rgba(24,34,58,.9);
+  --line:rgba(148,178,255,.18); --line2:rgba(148,178,255,.32);
+  --text:#eef2ff; --muted:#a7b3d1; --faint:#7c89ab;
+  --cyan:#7dd7f0; --violet:#b7a6ff; --amber:#f2c879; --green:#8fe3c0; --rose:#f0a6c0;
+  --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(96,80,200,.34),transparent 60%),
+  radial-gradient(760px 480px at -10% 18%,rgba(20,110,150,.28),transparent 60%),
+  radial-gradient(600px 600px at 55% 110%,rgba(150,90,40,.14),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg2) 55%,#060912);
+  color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.75}
+.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:22px 16px 64px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:42px;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* header */
+header.hero{padding:26px 4px 8px}
+.eyebrow{letter-spacing:.34em;font-size:11px;color:var(--cyan);text-transform:uppercase;margin:0 0 10px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;
+  font-size:clamp(30px,6vw,52px);letter-spacing:.06em;margin:0;line-height:1.2}
+.sub{color:var(--muted);margin:10px 0 0;font-size:clamp(14px,2.6vw,17px)}
+.creed{margin:16px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(120deg,rgba(125,215,240,.09),rgba(183,166,255,.09));
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(16px,3.4vw,21px);letter-spacing:.04em}
+.creed small{display:block;font-family:inherit;font-size:12.5px;color:var(--muted);margin-top:6px;letter-spacing:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);
+  border-radius:999px;font-size:12.5px;color:var(--muted);background:rgba(10,16,32,.55)}
+.pill b{color:var(--text);font-weight:600}
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:20;margin:20px -16px 0;padding:10px 16px;
+  background:rgba(7,11,22,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tabs-inner{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:1px solid var(--line);background:rgba(18,26,46,.7);color:var(--muted);
+  border-radius:999px;padding:9px 16px;font-size:14px;transition:.18s}
+.tab:hover{color:var(--text);border-color:var(--line2)}
+.tab[aria-selected="true"]{background:linear-gradient(120deg,rgba(125,215,240,.22),rgba(183,166,255,.22));
+  color:var(--text);border-color:rgba(125,215,240,.55)}
+/* layout */
+section.view{display:none;padding-top:22px;animation:fade .35s ease}
+section.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow)}
+.card h2,.card h3{margin:0 0 10px;font-weight:600;letter-spacing:.03em}
+.card h2{font-size:19px}.card h3{font-size:16px}
+.kicker{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--cyan);margin:0 0 8px}
+.muted{color:var(--muted)} .small{font-size:13px} .faint{color:var(--faint)}
+.big{font-size:clamp(34px,7vw,52px);line-height:1.1;font-weight:700;letter-spacing:.02em}
+.bar{height:10px;border-radius:999px;background:rgba(148,178,255,.14);overflow:hidden;margin:12px 0 8px}
+.bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--amber))}
+.mini-bar{height:7px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.between{justify-content:space-between}
+.btn{border:1px solid var(--line2);background:rgba(24,34,58,.9);color:var(--text);
+  border-radius:12px;padding:10px 18px;font-size:14.5px;transition:.18s}
+.btn:hover{border-color:var(--cyan)}
+.btn.primary{background:linear-gradient(120deg,#1d5f7a,#4a3f8f);border-color:rgba(125,215,240,.6)}
+.btn.ghost{background:transparent;color:var(--muted)}
+.btn.danger{color:var(--rose)}
+.btn.small-btn{min-height:38px;padding:7px 13px;font-size:13.5px;border-radius:10px}
+.btn[aria-pressed="true"]{background:linear-gradient(120deg,rgba(143,227,192,.25),rgba(125,215,240,.22));border-color:var(--green);color:var(--text)}
+input[type=text],input[type=number],input[type=date],select,textarea{
+  width:100%;background:rgba(8,13,26,.75);border:1px solid var(--line);border-radius:12px;
+  padding:11px 13px;font-size:15.5px;min-height:44px}
+textarea{min-height:96px;resize:vertical;line-height:1.6}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+.field{margin-bottom:14px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line2);color:var(--cyan)}
+.chip.amber{color:var(--amber)} .chip.green{color:var(--green)} .chip.rose{color:var(--rose)} .chip.violet{color:var(--violet)}
+.list{display:grid;gap:12px}
+.log-item{border:1px solid var(--line);border-radius:14px;padding:15px 16px;background:rgba(10,16,32,.55)}
+.log-item p{margin:6px 0}
+.log-item img{max-width:100%;border-radius:12px;margin-top:10px;display:block}
+.quote{border-left:3px solid var(--violet);padding:4px 0 4px 14px;color:var(--muted);margin:10px 0}
+.empty{border:1px dashed var(--line2);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.06em}
+.table-wrap{overflow-x:auto}
+@media(max-width:620px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  td{border:none;padding:4px 0}
+  td::before{content:attr(data-l);color:var(--faint);font-size:12px;display:block}
+}
+input[type=range]{width:100%;accent-color:var(--cyan);min-height:36px}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:50;background:#14203c;border:1px solid var(--line2);color:var(--text);border-radius:999px;
+  padding:11px 20px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.orbit{position:relative;height:150px;margin:6px 0 2px}
+.orbit svg{width:100%;height:100%}
+.domain-num{font-size:26px;font-weight:700}
+pre.report{white-space:pre-wrap;word-break:break-word;background:rgba(8,13,26,.75);border:1px solid var(--line);
+  border-radius:14px;padding:18px;font-family:inherit;font-size:14.5px;line-height:1.75;max-height:560px;overflow:auto}
+ol.steps{padding-left:1.4em;margin:8px 0} ol.steps li{margin:8px 0}
+code{background:rgba(125,215,240,.12);padding:1px 7px;border-radius:6px;font-size:.92em}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.quick button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 13px;font-size:13px;min-height:38px}
+.quick button:hover{color:var(--text);border-color:var(--cyan)}
+.phase-now{border-color:rgba(242,200,121,.55)}
+footer{margin-top:44px;color:var(--faint);font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="wrap">
+<header class="hero">
+  <p class="eyebrow">The Next Version</p>
+  <h1>まだ知らない自分に出会う100日間</h1>
+  <p class="sub">2026年12月30日 〜 2027年4月8日 ・ 自己探究OS（単体版）</p>
+  <div class="creed">「自分の可能性に、まだ終わりを設定しない。」
+    <small>記録は義務ではありません。単語ひとつ、写真1枚、30秒でも大丈夫。書かれていない事実や感情は、勝手に補いません。</small>
+  </div>
+  <div class="hero-meta" id="heroMeta"></div>
+</header>
+
+<nav class="tabs" aria-label="画面切り替え"><div class="tabs-inner" id="tabs"></div></nav>
+
+<main id="main"></main>
+
+<footer>THE NEXT VERSION 単体版 — データはこの端末のブラウザ内（localStorage）にだけ保存されます。外部API・APIキーは使いません。</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============ 基本設定 ============ */
+var START_DEFAULT = "2026-12-30";
+var TOTAL_DAYS = 100;
+var STORE_KEY = "the-next-version-standalone-v1";
+
+var CATEGORIES = ["発見","感情","疑問","挑戦","成功","失敗","人との出会い","アイデア","学習","偶然の出来事"];
+var CAT_CLASS = {"発見":"amber","感情":"rose","疑問":"violet","挑戦":"","成功":"green","失敗":"rose","人との出会い":"green","アイデア":"amber","学習":"","偶然の出来事":"violet"};
+
+var DOMAINS = [
+  {id:"mind",   name:"意識の拡張",     desc:"宇宙・科学・哲学・瞑想・自然", color:"#b7a6ff"},
+  {id:"ability",name:"能力の拡張",     desc:"AI・創造・技術・出版・問題解決", color:"#7dd7f0"},
+  {id:"social", name:"社会との接続",   desc:"貢献・共創・人間関係", color:"#8fe3c0"},
+  {id:"economy",name:"人生と経済の拡張",desc:"収入・資産・自由・事業創造", color:"#f2c879"}
+];
+
+var PHASES = [
+  {from:1,to:20,name:"認知の枠を広げる",theme:"いつもの見方を、少しだけ外す。未知に触れる回数を増やす。",
+   missions:["普段読まない分野の本・記事を1つ読む","行ったことのない場所を歩く","「当たり前」と思っていることを1つ書き出す","専門家や研究者の話を聴く"],
+   experiences:"プラネタリウム、科学館、初めての街、未経験の創作",
+   done:"未知に触れた記録が残っていること（回数は問いません）"},
+  {from:21,to:40,name:"能力を再定義する",theme:"できることを棚卸しし、AIと組み合わせて形にする。",
+   missions:["自分の経験・知識を一覧にする","AIで小さな成果物を1つ作る","苦手だと思っていたことに小さく挑戦する","作ったものを誰かに見せる"],
+   experiences:"試作品づくり、制作工程の自動化、短い出版",
+   done:"成果物が1つ以上、形になっていること"},
+  {from:41,to:60,name:"社会との接続を広げる",theme:"自分の能力が、誰かの役に立つ接点を増やす。",
+   missions:["知らない人・新しいコミュニティと話す","自分の作品や知識を公開する","誰かの困りごとを1つ聞く","共創の小さな実験を始める"],
+   experiences:"イベント参加、作品の公開、専門家との対話",
+   done:"新しいつながりや公開の記録が残っていること"},
+  {from:61,to:80,name:"経済的可能性を拡張する",theme:"能力が価値に変わる過程を、小さく実験して記録する。",
+   missions:["収益アイデアを3つ書き出す","小さな商品・コンテンツを1つ出す","価格と作業時間を記録する","再利用できる資産（型・素材・仕組み）を残す"],
+   experiences:"小さな販売実験、コンテンツ公開、仕組み化",
+   done:"経済の実験が1つ以上、数字とともに記録されていること"},
+  {from:81,to:100,name:"新しい自分を統合する",theme:"100日間の発見をつなぎ、次の3年間の方向を描く。",
+   missions:["記録を読み返し、変化を書き出す","続けること・やめることを決める","次の3年間の戦略を1枚にまとめる","100日目の総括レポートを完成させる"],
+   experiences:"振り返りの時間、未来の自分への手紙",
+   done:"総括レポートが保存されていること"}
+];
+
+var DAILY_MISSIONS = [
+  "空を1分だけ見上げて、気づいたことを単語で残す",
+  "普段選ばない道を、少しだけ歩いてみる",
+  "気になっている言葉を1つ調べて、記録する",
+  "AIに「知らない分野」を1つ教えてもらい、驚きを残す",
+  "写真を1枚撮って、なぜ気になったか単語で添える",
+  "誰かの良いところを1つ見つけて、言葉にする",
+  "小さな試作品を30分だけ進める",
+  "「なぜだろう」と思ったことを1つ記録する",
+  "自然の音を1分聞いて、感じた単語を残す",
+  "自分の経験が誰かの役に立つ場面を1つ想像する",
+  "新しい音楽・絵・文章に触れて、反応を残す",
+  "値段のついていない自分の価値を1つ書き出す",
+  "失敗や違和感を、責めずにそのまま記録する",
+  "未来の自分に一文だけ残す",
+  "手元にあるものを、別の使い方で使ってみる",
+  "知らない人の仕事や生き方を1つ知る",
+  "今日の偶然を1つ拾って記録する",
+  "作りかけのものを、誰かに見せられる形に近づける",
+  "身体の感覚を単語で3つ残す",
+  "「やってみたい」を1つ、体験ジェネレーターで引く"
+];
+
+var EXPERIENCES = [
+  {cat:"科学",title:"プラネタリウムで星空の解説を聴く",find:"宇宙のスケールと、自分の悩みの相対的な大きさ",time:"約1〜2時間",cost:"1,000円前後",level:"やさしい"},
+  {cat:"科学",title:"科学館の研究者の講演・展示を見る",find:"最先端の問いと、知らないことの面白さ",time:"約2時間",cost:"入館料程度",level:"やさしい"},
+  {cat:"科学",title:"天文・脳科学・進化の入門動画を1本観る",find:"世界の見え方が少し変わる感覚",time:"約30分",cost:"無料",level:"やさしい"},
+  {cat:"芸術",title:"美術館で、理由なく惹かれる作品を1点探す",find:"自分の感性の偏りと好み",time:"約1〜2時間",cost:"入館料程度",level:"やさしい"},
+  {cat:"芸術",title:"手びねり陶芸・絵付けなど未経験の創作をする",find:"手で作る感覚と、思い通りにならない楽しさ",time:"約2時間",cost:"2,000〜4,000円",level:"ふつう"},
+  {cat:"芸術",title:"聴いたことのないジャンルの音楽をアルバム1枚聴く",find:"耳の新しい好み",time:"約1時間",cost:"無料〜",level:"やさしい"},
+  {cat:"自然",title:"初めての公園・河原・森を歩く",find:"場所が変わると思考も変わること",time:"約1時間",cost:"交通費程度",level:"やさしい"},
+  {cat:"自然",title:"日の出か夕焼けを、スマホを置いて眺める",find:"時間の流れと身体の感覚",time:"約30分",cost:"無料",level:"やさしい"},
+  {cat:"自然",title:"植物を1つ育て始める・観察を記録する",find:"育つものと向き合う時間の感覚",time:"1日5分",cost:"1,000円前後",level:"やさしい"},
+  {cat:"文化",title:"初めての街を、目的なく1時間歩く",find:"日常の外側にある生活の風景",time:"約1〜2時間",cost:"交通費程度",level:"やさしい"},
+  {cat:"文化",title:"郷土資料館・博物館で地域の歴史を知る",find:"今いる場所の、知らなかった時間の層",time:"約1〜2時間",cost:"入館料程度",level:"やさしい"},
+  {cat:"文化",title:"読んだことのない国の小説・映画に触れる",find:"価値観の違いと、共通するもの",time:"約2時間",cost:"無料〜1,500円",level:"やさしい"},
+  {cat:"人との交流",title:"新しい分野の専門家と話す機会を作る",find:"知らない世界の言葉と視点",time:"約1時間",cost:"無料〜",level:"ふつう"},
+  {cat:"人との交流",title:"自分の作品を知らない人に見せて感想をもらう",find:"作り手の意図と、受け手の読みの差",time:"約30分",cost:"無料",level:"ふつう"},
+  {cat:"人との交流",title:"興味のあるコミュニティの集まりに一度参加する",find:"居場所の選択肢が増える感覚",time:"約2時間",cost:"参加費程度",level:"ふつう"},
+  {cat:"知的挑戦",title:"苦手だと思っていた分野の入門を30分だけ試す",find:"苦手の正体が、ただの未経験だった可能性",time:"約30分",cost:"無料〜",level:"ふつう"},
+  {cat:"知的挑戦",title:"自分の意見と反対の主張を、丁寧に読む",find:"思考の枠の輪郭",time:"約1時間",cost:"無料",level:"ふつう"},
+  {cat:"知的挑戦",title:"AIと対話して、自分の考えの穴を探す",find:"言語化できていなかった前提",time:"約30分",cost:"無料",level:"やさしい"},
+  {cat:"創造",title:"短い漫画・図解・物語を1ページ作る",find:"頭の中が形になる手応え",time:"約1〜2時間",cost:"無料",level:"ふつう"},
+  {cat:"創造",title:"自分の経験を、誰かの役に立つ記事や本の目次にする",find:"経験が資産に変わる感覚",time:"約1時間",cost:"無料",level:"やさしい"},
+  {cat:"創造",title:"日常の不便を解決する小さな道具・仕組みを試作する",find:"問題解決の楽しさと、使える形",time:"約2時間",cost:"無料〜",level:"ふつう"},
+  {cat:"社会貢献",title:"地域の活動やボランティアを一度見学する",find:"社会との新しい接点",time:"約2時間",cost:"無料〜",level:"ふつう"},
+  {cat:"社会貢献",title:"自分の知識を、必要な人に無料で一度渡してみる",find:"貢献が返ってくる循環",time:"約1時間",cost:"無料",level:"やさしい"},
+  {cat:"社会貢献",title:"使っていないものを、必要な人へ譲る",find:"手放すことで生まれる余白",time:"約30分",cost:"送料程度",level:"やさしい"}
+];
+var EXP_CATS = ["すべて","科学","芸術","自然","文化","人との交流","知的挑戦","創造","社会貢献"];
+
+var PROJECT_SEED = [
+  "AI漫画生成の自動化","GitHubを活用した制作工程の構築","AIを使った電子書籍出版",
+  "知識や経験のコンテンツ化","業務改善ツールの開発","AIを使った新しい収益モデルの実験"
+];
+
+/* ============ 状態 ============ */
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function defaultState(){
+  return {logs:[],weeklyDone:{},phaseReflections:{},savedExperiences:[],
+    projects:PROJECT_SEED.map(function(t){return{id:uid()+t.length,title:t,progress:0,status:"未着手",outcome:"",learning:"",next:""}}),
+    economy:[],growth:[],settings:{startDate:START_DEFAULT}};
+}
+var state = load();
+function load(){
+  try{var raw=localStorage.getItem(STORE_KEY);if(raw){var s=JSON.parse(raw);
+    var d=defaultState();for(var k in d){if(s[k]===undefined)s[k]=d[k]}return s;}}catch(e){}
+  return defaultState();
+}
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(e){toast("保存容量が上限に近づいています。写真の記録を減らすか、JSONを書き出してください。")}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},3200)}
+
+/* ============ 日付 ============ */
+function startDate(){var d=new Date(state.settings.startDate+"T00:00:00");return isNaN(d)?new Date(START_DEFAULT+"T00:00:00"):d}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function fmt(d){return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日"}
+function fmtShort(d){return (d.getMonth()+1)+"/"+d.getDate()}
+function todayInfo(){
+  var now=new Date();now.setHours(0,0,0,0);
+  var diff=Math.floor((now-startDate())/86400000)+1;
+  return {raw:diff,day:Math.min(Math.max(diff,1),TOTAL_DAYS),
+    before:diff<1,after:diff>TOTAL_DAYS,date:now};
+}
+function dayOfDate(iso){var d=new Date(iso);d.setHours(0,0,0,0);
+  return Math.floor((d-startDate())/86400000)+1}
+function weekOfDay(day){return Math.min(15,Math.max(1,Math.ceil(day/7)))}
+function phaseOf(day){for(var i=0;i<PHASES.length;i++){if(day>=PHASES[i].from&&day<=PHASES[i].to)return PHASES[i]}return PHASES[PHASES.length-1]}
+function yen(n){return "¥"+Number(n||0).toLocaleString("ja-JP")}
+
+/* ============ ルールベース分類・要約・問いかけ ============ */
+var RULES = [
+  {cat:"失敗",words:["失敗","うまくいかなかった","できなかった","ミス","間違","反省","残念","ダメだった","挫折"]},
+  {cat:"成功",words:["成功","できた","完成","売れた","達成","うまくいった","褒め","喜ばれ","合格","受賞"]},
+  {cat:"偶然の出来事",words:["偶然","たまたま","思いがけず","ばったり","不思議な一致","シンクロ"]},
+  {cat:"人との出会い",words:["出会","会った","話した","相談","紹介","友達","先生","専門家","コミュニティ","参加者"]},
+  {cat:"疑問",words:["なぜ","どうして","疑問","わからない","?","？","知りたい","気になる"]},
+  {cat:"挑戦",words:["挑戦","初めて","試した","やってみた","応募","申込","始めた","挑んだ"]},
+  {cat:"アイデア",words:["アイデア","思いつい","企画","案","作りたい","できそう","ひらめ"]},
+  {cat:"学習",words:["学んだ","勉強","読んだ","知った","理解","講座","本","動画で","調べた"]},
+  {cat:"感情",words:["嬉しい","楽しい","悲しい","不安","疲れ","怖い","安心","感動","泣","怒","モヤモヤ","ワクワク","ドキドキ","ほっと"]},
+  {cat:"発見",words:["発見","気づ","見つけ","驚","すごい","面白い","新しい","見えた"]}
+];
+var QUESTIONS = {
+  "発見":"この発見は、あなたの見方をどう変えそうですか？",
+  "感情":"その気持ちは、身体のどこで感じましたか？",
+  "疑問":"この疑問に答えるには、まず何を知ればよさそうですか？",
+  "挑戦":"やってみて、想像と違ったのはどこでしたか？",
+  "成功":"うまくいった理由を、次にも再現できそうな形で言葉にすると？",
+  "失敗":"責めずに見るなら、ここから拾える情報は何ですか？",
+  "人との出会い":"その人との出会いで、心に残った言葉や場面は？",
+  "アイデア":"このアイデアを、30分で試せる最小の形にすると？",
+  "学習":"学んだことを、自分の言葉で一文にすると？",
+  "偶然の出来事":"この偶然は、次に何を試すきっかけになりそうですか？"
+};
+function classify(text){
+  var best=null,bestScore=0;
+  RULES.forEach(function(r){var s=0;r.words.forEach(function(w){if(text.indexOf(w)>=0)s++});
+    if(s>bestScore){bestScore=s;best=r.cat}});
+  return best||"発見";
+}
+function summarize(text){
+  var t=text.trim().replace(/\s+/g," ");
+  if(t.length<=60)return t;
+  var first=t.split(/[。！？\n]/)[0];
+  if(first.length>=10&&first.length<=80)return first+"。";
+  return t.slice(0,72)+"…";
+}
+function keywords(logs){
+  var stop={"こと":1,"もの":1,"ため":1,"よう":1,"今日":1,"自分":1,"それ":1,"これ":1,"あれ":1,"する":1,"した":1,"ある":1,"いる":1,"ない":1,"から":1,"まで":1,"とても":1,"すごく":1};
+  var count={};
+  logs.forEach(function(l){
+    var parts=String(l.text).split(/[\s、。！？!?・,，.\n「」『』（）()]+/);
+    parts.forEach(function(p){p=p.trim();if(p.length>=2&&p.length<=14&&!stop[p])count[p]=(count[p]||0)+1});
+  });
+  return Object.keys(count).sort(function(a,b){return count[b]-count[a]}).slice(0,8)
+    .map(function(k){return{word:k,n:count[k]}});
+}
+
+/* ============ ナビゲーション ============ */
+var VIEWS=[
+  {id:"home",label:"ホーム"},{id:"log",label:"ライフログ"},{id:"analysis",label:"週次分析"},
+  {id:"quest",label:"クエスト"},{id:"exp",label:"予想外の体験"},{id:"project",label:"プロジェクト"},
+  {id:"economy",label:"経済の記録"},{id:"growth",label:"成長マップ"},{id:"report",label:"総括レポート"},
+  {id:"data",label:"書き出し・GitHub"}
+];
+var currentView="home";
+var ui={logFilter:"すべて",expCat:"すべて",expCurrent:null,analysisWeek:null,questWeek:null,editingLog:null,photoData:null};
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML=VIEWS.map(function(v){
+    return '<button class="tab" role="tab" aria-selected="'+(v.id===currentView)+'" data-view="'+v.id+'">'+v.label+"</button>";
+  }).join("");
+}
+function renderHero(){
+  var info=todayInfo(),ph=phaseOf(info.day);
+  var label=info.before?"開始まであと"+(1-info.raw)+"日":info.after?"100日間が完了しています":"DAY "+info.day+" / 100";
+  document.getElementById("heroMeta").innerHTML=
+    '<span class="pill"><b>'+label+"</b></span>"+
+    '<span class="pill">現在のフェーズ：<b>'+esc(ph.name)+"</b>（DAY "+ph.from+"〜"+ph.to+"）</span>"+
+    '<span class="pill">記録 <b>'+state.logs.length+"件</b></span>"+
+    '<span class="pill">第<b>'+weekOfDay(info.day)+"</b>週</span>";
+}
+function go(view){currentView=view;renderTabs();render();
+  window.scrollTo({top:0,behavior:"smooth"})}
+document.getElementById("tabs").addEventListener("click",function(e){
+  var b=e.target.closest("[data-view]");if(b)go(b.getAttribute("data-view"));
+});
+
+/* ============ ホーム ============ */
+function latestGrowth(){return state.growth.length?state.growth[state.growth.length-1]:null}
+function suggestion(){
+  var info=todayInfo();
+  if(state.logs.length===0)return "まずは単語ひとつで大丈夫です。「気になる」「疲れた」「星」など、今の言葉をライフログに残してみてください。";
+  var weekLogs=state.logs.filter(function(l){return weekOfDay(dayOfDate(l.createdAt))===weekOfDay(info.day)});
+  if(weekLogs.length===0)return "今週の記録はまだありません。義務ではありませんが、写真1枚か単語ひとつだけでも、後から振り返る材料になります。";
+  var cats={};state.logs.forEach(function(l){cats[l.category]=(cats[l.category]||0)+1});
+  var missing=CATEGORIES.filter(function(c){return !cats[c]});
+  if(missing.length)return "まだ記録のないカテゴリーは「"+missing[0]+"」です。無理に埋める必要はありませんが、予想外の体験ジェネレーターで新しい入口を引いてみるのも一案です。";
+  var proj=state.projects.filter(function(p){return p.progress<100})[0];
+  if(proj)return "プロジェクト「"+proj.title+"」の次の一手を、30分でできる大きさに分けてみてください。";
+  return "記録が積み重なっています。週次分析で、今週の変化を眺めてみてください。";
+}
+function viewHome(){
+  var info=todayInfo(),ph=phaseOf(info.day);
+  var pct=Math.round(info.day/TOTAL_DAYS*100);
+  var mission=DAILY_MISSIONS[(info.day-1)%DAILY_MISSIONS.length];
+  var recent=state.logs.slice().reverse().slice(0,4);
+  var g=latestGrowth();
+  var milestones=PHASES.map(function(p){return{day:p.to,label:"DAY "+p.to+"「"+p.name+"」の節目",date:addDays(startDate(),p.to-1)}})
+    .concat([{day:100,label:"DAY 100 総括レポート",date:addDays(startDate(),99)}]);
+  var next=milestones.filter(function(m){return m.day>=info.day})[0]||milestones[milestones.length-1];
+  var orbitDots=PHASES.map(function(p,i){
+    var x=60+i*115,y=78-Math.sin(i/4*Math.PI)*46;
+    var done=info.day>p.to,now=info.day>=p.from&&info.day<=p.to;
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+(now?9:6)+'" fill="'+(done?"#8fe3c0":now?"#f2c879":"rgba(148,178,255,.4)")+'"/>'+
+      '<text x="'+x+'" y="'+(y+30)+'" fill="#a7b3d1" font-size="11" text-anchor="middle">DAY '+p.from+"〜"+p.to+"</text>";
+  }).join("");
+  return ''+
+  '<div class="grid g2">'+
+    '<div class="card"><p class="kicker">100 Days Orbit</p>'+
+      '<div class="row between"><div class="big">DAY '+info.day+'</div><div class="muted">/ 100日<br>'+fmt(info.date)+'</div></div>'+
+      '<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'+
+      '<p class="small muted">'+pct+'% ・ 残り'+Math.max(0,TOTAL_DAYS-info.day)+'日。進み具合で評価はしません。空いた日も、航路の一部です。</p>'+
+      '<div class="orbit" aria-hidden="true"><svg viewBox="0 0 580 150" preserveAspectRatio="none">'+
+        '<path d="M60,78 Q290,-30 520,78" fill="none" stroke="rgba(148,178,255,.35)" stroke-dasharray="4 6"/>'+orbitDots+'</svg></div>'+
+    '</div>'+
+    '<div class="card"><p class="kicker">Current Phase</p><h2>'+esc(ph.name)+'</h2>'+
+      '<p class="muted">'+esc(ph.theme)+'</p>'+
+      '<p class="small"><span class="chip amber">次のマイルストーン</span> '+esc(next.label)+'（'+fmt(next.date)+'）</p>'+
+      '<div class="quote"><span class="small faint">今日の探究ミッション</span><br>'+esc(mission)+'</div>'+
+      '<div class="row"><button class="btn primary" data-go="log">30秒で記録する</button>'+
+      '<button class="btn" data-go="exp">予想外の体験を引く</button></div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="grid g4" style="margin-top:16px">'+DOMAINS.map(function(d){
+      var v=g?g.values[d.id]:null;
+      return '<div class="card"><p class="kicker" style="color:'+d.color+'">'+esc(d.name)+'</p>'+
+        (v==null?'<div class="domain-num faint">未評価</div><p class="small muted">自己評価はまだありません。成長マップで、今の感覚を置いてみてください。</p>'
+        :'<div class="domain-num">'+v+'<span class="small muted"> / 10</span></div>'+
+         '<div class="bar mini-bar"><i style="width:'+(v*10)+'%;background:'+d.color+'"></i></div>'+
+         '<p class="small muted">'+esc(d.desc)+'</p>')+'</div>';
+    }).join("")+'</div>'+
+  '<div class="grid g2" style="margin-top:16px">'+
+    '<div class="card"><p class="kicker">Recent Discoveries</p><h2>最近の発見・記録</h2>'+
+      (recent.length?'<div class="list">'+recent.map(logItemHTML).join("")+'</div>'
+        :'<div class="empty">まだ記録がありません。<br>単語ひとつから始められます。</div>')+
+    '</div>'+
+    '<div class="card"><p class="kicker">Suggestion</p><h2>提案</h2><p>'+esc(suggestion())+'</p>'+
+      '<p class="small muted">提案は、この端末内の記録だけからルールで作られています。外部AIには送られていません。</p>'+
+      '<div class="row"><button class="btn" data-go="analysis">週次分析を見る</button>'+
+      '<button class="btn" data-go="quest">クエストを見る</button></div>'+
+    '</div>'+
+  '</div>';
+}
+function logItemHTML(l){
+  var d=new Date(l.createdAt);
+  return '<article class="log-item"><div class="row between"><span class="chip '+(CAT_CLASS[l.category]||"")+'">'+esc(l.category)+'</span>'+
+    '<span class="small faint">'+fmt(d)+' ・ DAY '+Math.min(100,Math.max(1,dayOfDate(l.createdAt)))+'</span></div>'+
+    '<p>'+esc(l.text)+'</p>'+
+    (l.summary&&l.summary!==l.text?'<p class="small muted">要約：'+esc(l.summary)+'</p>':"")+
+    (l.photo?'<img src="'+l.photo+'" alt="記録に添付された写真">':"")+
+    '<p class="small" style="color:var(--violet)">問いかけ：'+esc(l.question||QUESTIONS[l.category]||"")+'</p>'+
+    '<div class="row"><button class="btn small-btn ghost" data-edit-log="'+l.id+'">編集</button>'+
+    '<button class="btn small-btn ghost danger" data-del-log="'+l.id+'">削除</button></div></article>';
+}
+
+/* ============ ライフログ ============ */
+function viewLog(){
+  var editing=ui.editingLog?state.logs.filter(function(l){return l.id===ui.editingLog})[0]:null;
+  var logs=state.logs.slice().reverse().filter(function(l){
+    return ui.logFilter==="すべて"||l.category===ui.logFilter});
+  return '<div class="grid g2">'+
+  '<div class="card"><p class="kicker">AI Life Log</p><h2>'+(editing?"記録を編集する":"今の言葉を残す")+'</h2>'+
+    '<p class="small muted">単語の羅列でも大丈夫です。カテゴリー・要約・問いかけは端末内のルールで付けます。書いていない事実や感情は補いません。毎日でなくて構いません。</p>'+
+    '<div class="quick" aria-label="書き出しの例">'+
+      ["気づいたこと：","なんか疲れた","なぜだろう：","初めてやってみた：","嬉しかった：","思いついた："]
+      .map(function(q){return '<button type="button" data-quick="'+esc(q)+'">'+esc(q)+'</button>'}).join("")+'</div>'+
+    '<div class="field"><label for="logText">記録（30秒〜2分で完了）</label>'+
+    '<textarea id="logText" placeholder="例：プラネタリウム 宇宙の大きさ 自分の悩みが小さく見えた">'+esc(editing?editing.text:"")+'</textarea></div>'+
+    '<div class="field"><label for="logCat">カテゴリー</label><select id="logCat">'+
+      '<option value="auto">自動で分類する</option>'+
+      CATEGORIES.map(function(c){return '<option value="'+c+'"'+(editing&&editing.category===c?" selected":"")+'>'+c+'</option>'}).join("")+
+    '</select></div>'+
+    '<div class="row">'+
+      '<button class="btn" id="voiceBtn" type="button">音声で入力</button>'+
+      '<label class="btn" style="margin:0;display:inline-flex;align-items:center">写真を選ぶ'+
+        '<input type="file" id="photoInput" accept="image/*" hidden></label>'+
+      (ui.photoData?'<span class="chip green">写真が添付されています</span>':"")+
+    '</div><p class="small faint" id="voiceNote">音声入力は、対応ブラウザ（Chrome等）で使えます。写真は縮小して端末内に保存します。</p>'+
+    (ui.photoData?'<img src="'+ui.photoData+'" alt="添付予定の写真" style="max-width:100%;border-radius:12px;margin:8px 0">':"")+
+    '<div class="row" style="margin-top:10px"><button class="btn primary" id="saveLog">'+(editing?"更新する":"記録する")+'</button>'+
+    (editing?'<button class="btn ghost" id="cancelEdit">編集をやめる</button>':"")+'</div>'+
+  '</div>'+
+  '<div class="card"><p class="kicker">Records</p><h2>記録一覧（'+state.logs.length+'件）</h2>'+
+    '<div class="field"><label for="logFilter">カテゴリーで絞る</label><select id="logFilter">'+
+      ["すべて"].concat(CATEGORIES).map(function(c){
+        return '<option'+(ui.logFilter===c?" selected":"")+'>'+c+'</option>'}).join("")+
+    '</select></div>'+
+    (logs.length?'<div class="list">'+logs.map(logItemHTML).join("")+'</div>'
+      :'<div class="empty">このカテゴリーの記録はまだありません。<br>無理に埋めなくて大丈夫です。</div>')+
+  '</div></div>';
+}
+function bindLog(){
+  var text=document.getElementById("logText");
+  document.querySelectorAll("[data-quick]").forEach(function(b){
+    b.addEventListener("click",function(){text.value=(text.value?text.value+" ":"")+b.getAttribute("data-quick");text.focus()});
+  });
+  document.getElementById("logFilter").addEventListener("change",function(e){ui.logFilter=e.target.value;render()});
+  document.getElementById("photoInput").addEventListener("change",function(e){
+    var file=e.target.files[0];if(!file)return;
+    var img=new Image(),url=URL.createObjectURL(file);
+    img.onload=function(){
+      var scale=Math.min(1,900/Math.max(img.width,img.height));
+      var c=document.createElement("canvas");
+      c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      ui.photoData=c.toDataURL("image/jpeg",0.78);URL.revokeObjectURL(url);render();
+      document.getElementById("logText").value=text.value;
+    };
+    img.src=url;
+  });
+  document.getElementById("voiceBtn").addEventListener("click",function(){
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    var note=document.getElementById("voiceNote");
+    if(!SR){note.textContent="このブラウザは音声入力に対応していません。キーボードのマイク入力か、文字入力をお使いください。";return}
+    var rec=new SR();rec.lang="ja-JP";rec.interimResults=false;
+    note.textContent="聞き取り中です。話し終わると自動で入ります…";
+    rec.onresult=function(ev){var said=ev.results[0][0].transcript;
+      text.value=(text.value?text.value+" ":"")+said;note.textContent="音声を文字にしました。確認してから記録してください。"};
+    rec.onerror=function(){note.textContent="音声を聞き取れませんでした。もう一度お試しください。"};
+    rec.start();
+  });
+  var cancel=document.getElementById("cancelEdit");
+  if(cancel)cancel.addEventListener("click",function(){ui.editingLog=null;ui.photoData=null;render()});
+  document.getElementById("saveLog").addEventListener("click",function(){
+    var val=text.value.trim();
+    if(!val&&!ui.photoData){toast("単語ひとつでも大丈夫です。言葉か写真を入れてください。");return}
+    if(!val)val="写真の記録";
+    var sel=document.getElementById("logCat").value;
+    var cat=sel==="auto"?classify(val):sel;
+    if(ui.editingLog){
+      var l=state.logs.filter(function(x){return x.id===ui.editingLog})[0];
+      if(l){l.text=val;l.category=cat;l.summary=summarize(val);l.question=QUESTIONS[cat];
+        if(ui.photoData)l.photo=ui.photoData}
+      ui.editingLog=null;toast("記録を更新しました。");
+    }else{
+      state.logs.push({id:uid(),createdAt:new Date().toISOString(),text:val,category:cat,
+        summary:summarize(val),question:QUESTIONS[cat],photo:ui.photoData||null});
+      toast("「"+cat+"」として記録しました。");
+    }
+    ui.photoData=null;save();renderHero();render();
+  });
+}
+
+/* ============ 週次分析 ============ */
+function logsOfWeek(w){return state.logs.filter(function(l){return weekOfDay(dayOfDate(l.createdAt))===w})}
+function analyzeWeek(w){
+  var logs=logsOfWeek(w),prev=logsOfWeek(w-1);
+  if(logs.length<3)return null;
+  function byCat(list){var m={};list.forEach(function(l){(m[l.category]=m[l.category]||[]).push(l)});return m}
+  var cats=byCat(logs),prevCats=byCat(prev);
+  function quotes(list,n){return list.slice(0,n||3).map(function(l){return "「"+l.summary+"」"}).join(" ")}
+  var kw=keywords(logs),prevKw=keywords(prev).map(function(k){return k.word});
+  var newKw=kw.filter(function(k){return prevKw.indexOf(k.word)<0}).map(function(k){return k.word});
+  var catCounts=CATEGORIES.filter(function(c){return cats[c]}).map(function(c){return c+" "+cats[c].length+"件"}).join("、");
+  var prevCounts=CATEGORIES.filter(function(c){return prevCats[c]}).map(function(c){return c+" "+prevCats[c].length+"件"}).join("、");
+  var econ=state.economy.filter(function(e){return weekOfDay(dayOfDate(e.createdAt))===w});
+  var items=[
+    ["1. 今週の主な発見",cats["発見"]?quotes(cats["発見"]):"「発見」に分類された記録はありませんでした。今週の記録は、"+catCounts+"でした。"],
+    ["2. 興味関心の変化","よく出た言葉："+(kw.length?kw.map(function(k){return k.word+"（"+k.n+"回）"}).join("、"):"（抽出できる言葉が少なめです）")+
+      (newKw.length?"。前週になかった言葉："+newKw.join("、")+"。":"。")],
+    ["3. 思考パターンの変化","カテゴリーの内訳は、"+catCounts+"です。"+
+      (cats["疑問"]?"疑問の記録："+quotes(cats["疑問"],2):"疑問の記録はありませんでした。")+
+      " 記録から言えるのはここまでで、内面の推測はしていません。"],
+    ["4. 新しくできるようになったこと",(cats["成功"]||cats["学習"])?
+      quotes([].concat(cats["成功"]||[],cats["学習"]||[])):"成功・学習に分類された記録はありませんでした。できていない、という意味ではありません。"],
+    ["5. 予想外だった経験",cats["偶然の出来事"]?quotes(cats["偶然の出来事"]):
+      (cats["挑戦"]?"挑戦の記録："+quotes(cats["挑戦"],2):"偶然・挑戦の記録はありませんでした。来週、体験ジェネレーターで1つ引いてみるのも一案です。")],
+    ["6. 人とのつながり",cats["人との出会い"]?quotes(cats["人との出会い"]):"人との出会いに分類された記録はありませんでした。"],
+    ["7. 経済的可能性",econ.length?econ.map(function(e){return e.title+"（売上"+yen(e.revenue)+"・利益"+yen(e.profit)+"）"}).join("、")
+      :(cats["アイデア"]?"アイデアの記録："+quotes(cats["アイデア"],2):"今週の経済の記録・アイデアの記録はありませんでした。")],
+    ["8. 次週に試すべき実験","今週の記録から1つだけ選ぶなら："+
+      (cats["疑問"]?"疑問「"+cats["疑問"][0].summary+"」を、調べる・聞く・試すのどれかで一歩進める。"
+      :cats["アイデア"]?"アイデア「"+cats["アイデア"][0].summary+"」を30分で試せる形にする。"
+      :"予想外の体験ジェネレーターで1つ引き、やさしいものから試す。")]
+  ];
+  var compare="前週（第"+(w-1)+"週）は記録"+prev.length+"件"+(prevCounts?"（"+prevCounts+"）":"")+
+    "、今週は"+logs.length+"件（"+catCounts+"）です。件数の増減で良し悪しは決めません。";
+  if(w<=1)compare="第1週のため、前週との比較はありません。";
+  return {items:items,compare:compare,count:logs.length};
+}
+function viewAnalysis(){
+  var info=todayInfo();
+  var w=ui.analysisWeek||weekOfDay(info.day);
+  var a=analyzeWeek(w);
+  var opts="";for(var i=1;i<=15;i++){opts+='<option value="'+i+'"'+(i===w?" selected":"")+'>第'+i+"週（DAY "+((i-1)*7+1)+"〜"+Math.min(100,i*7)+"）</option>"}
+  return '<div class="card"><p class="kicker">Weekly Analysis</p><h2>AI週次分析（ルールベース）</h2>'+
+    '<p class="small muted">記録だけを材料に、端末内で分析します。記録が3件未満の週は、推測せず「材料不足」と明示します。</p>'+
+    '<div class="field" style="max-width:340px"><label for="weekSel">週を選ぶ</label><select id="weekSel">'+opts+'</select></div>'+
+    (a?'<p><span class="chip green">記録 '+a.count+'件を分析</span></p><div class="grid g2">'+
+        a.items.map(function(it){return '<div class="log-item"><h3 style="margin:0 0 6px">'+esc(it[0])+'</h3><p class="small">'+esc(it[1])+'</p></div>'}).join("")+
+        '</div><div class="quote"><b>前週との比較</b><br>'+esc(a.compare)+'</div>'
+      :'<div class="empty">第'+w+'週の記録は'+logsOfWeek(w).length+'件で、分析材料が不足しています（3件以上で分析します）。<br>'+
+        '記録を増やす義務はありません。単語メモが3つ集まったら、ここに分析が現れます。</div>')+
+  '</div>';
+}
+function bindAnalysis(){
+  document.getElementById("weekSel").addEventListener("change",function(e){ui.analysisWeek=Number(e.target.value);render()});
+}
+
+/* ============ クエスト ============ */
+function viewQuest(){
+  var info=todayInfo();
+  var w=ui.questWeek||weekOfDay(info.day);
+  var weekly=[
+    {id:"know",name:"KNOW",desc:"未知のことを知る"},
+    {id:"create",name:"CREATE",desc:"何かを創る"},
+    {id:"connect",name:"CONNECT",desc:"人・社会・自然とつながる"}
+  ];
+  var opts="";for(var i=1;i<=15;i++){opts+='<option value="'+i+'"'+(i===w?" selected":"")+'>第'+i+"週</option>"}
+  return '<div class="card" style="margin-bottom:16px"><p class="kicker">Weekly Quest</p><h2>毎週の3つのミッション</h2>'+
+    '<p class="small muted">達成できなくてもペナルティはありません。できたものだけ、静かに印を付けてください。</p>'+
+    '<div class="field" style="max-width:220px"><label for="questWeekSel">週を選ぶ</label><select id="questWeekSel">'+opts+'</select></div>'+
+    '<div class="grid g3">'+weekly.map(function(q){
+      var done=!!state.weeklyDone[w+"-"+q.id];
+      return '<div class="log-item"><p class="kicker">'+q.name+'</p><p>'+q.desc+'</p>'+
+        '<button class="btn small-btn" aria-pressed="'+done+'" data-weekly="'+q.id+'">'+(done?"できた ✓":"できた、にする")+'</button></div>';
+    }).join("")+'</div></div>'+
+  '<div class="grid g2">'+PHASES.map(function(p,idx){
+    var now=info.day>=p.from&&info.day<=p.to;
+    return '<div class="card'+(now?" phase-now":"")+'"><p class="kicker">DAY '+p.from+"〜"+p.to+(now?" ・ 現在のフェーズ":"")+'</p>'+
+      '<h2>'+esc(p.name)+'</h2><p class="muted">'+esc(p.theme)+'</p>'+
+      '<h3>具体的なミッション</h3><ul>'+p.missions.map(function(m){return "<li>"+esc(m)+"</li>"}).join("")+'</ul>'+
+      '<p class="small"><b>推奨体験：</b>'+esc(p.experiences)+'</p>'+
+      '<p class="small"><b>完了条件：</b>'+esc(p.done)+'</p>'+
+      '<div class="field"><label for="refl'+idx+'">振り返り（単語でも可）</label>'+
+      '<textarea id="refl'+idx+'" data-reflection="'+idx+'" placeholder="このフェーズで気づいたこと">'+esc(state.phaseReflections[idx]||"")+'</textarea></div>'+
+      '<button class="btn small-btn" data-save-refl="'+idx+'">振り返りを保存</button></div>';
+  }).join("")+'</div>';
+}
+function bindQuest(){
+  document.getElementById("questWeekSel").addEventListener("change",function(e){ui.questWeek=Number(e.target.value);render()});
+  document.querySelectorAll("[data-weekly]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var info=todayInfo(),w=ui.questWeek||weekOfDay(info.day);
+      var key=w+"-"+b.getAttribute("data-weekly");
+      state.weeklyDone[key]=!state.weeklyDone[key];save();render();
+    });
+  });
+  document.querySelectorAll("[data-save-refl]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var idx=b.getAttribute("data-save-refl");
+      state.phaseReflections[idx]=document.querySelector('[data-reflection="'+idx+'"]').value;
+      save();toast("振り返りを保存しました。");
+    });
+  });
+}
+
+/* ============ 予想外の体験 ============ */
+function viewExp(){
+  var cur=ui.expCurrent;
+  return '<div class="grid g2"><div class="card"><p class="kicker">Unexpected Experience</p><h2>予想外の体験ジェネレーター</h2>'+
+    '<p class="small muted">普段選ばない経験を提案します。安全性と生活の負担を考え、無理のないものだけを入れています。</p>'+
+    '<div class="quick">'+EXP_CATS.map(function(c){
+      return '<button type="button" data-expcat="'+c+'" aria-pressed="'+(ui.expCat===c)+'">'+c+'</button>'}).join("")+'</div>'+
+    '<button class="btn primary" id="drawExp" style="margin-top:10px">体験を1つ引く</button>'+
+    (cur?'<div class="log-item" style="margin-top:16px"><span class="chip amber">'+esc(cur.cat)+'</span>'+
+      '<h3 style="margin:10px 0 6px;font-size:19px">'+esc(cur.title)+'</h3>'+
+      '<p class="small"><b>期待できる発見：</b>'+esc(cur.find)+'</p>'+
+      '<p class="small muted">所要時間 '+esc(cur.time)+' ・ 費用 '+esc(cur.cost)+' ・ 難易度 '+esc(cur.level)+'</p>'+
+      '<div class="row"><button class="btn small-btn" id="saveExp">やってみたいに保存</button>'+
+      '<button class="btn small-btn ghost" id="logExp">体験したら記録する</button></div></div>'
+      :'<div class="empty" style="margin-top:16px">ボタンを押すと、体験が1つ現れます。<br>引いただけでは義務になりません。</div>')+
+  '</div>'+
+  '<div class="card"><p class="kicker">Saved</p><h2>やってみたいリスト（'+state.savedExperiences.length+'）</h2>'+
+    (state.savedExperiences.length?'<div class="list">'+state.savedExperiences.map(function(s){
+      return '<div class="log-item"><span class="chip">'+esc(s.cat)+'</span><p>'+esc(s.title)+'</p>'+
+      '<p class="small muted">'+esc(s.time)+' ・ '+esc(s.cost)+' ・ '+esc(s.level)+'</p>'+
+      '<button class="btn small-btn ghost danger" data-del-exp="'+s.id+'">リストから外す</button></div>'}).join("")+'</div>'
+      :'<div class="empty">まだ保存された体験はありません。</div>')+
+  '</div></div>';
+}
+function bindExp(){
+  document.querySelectorAll("[data-expcat]").forEach(function(b){
+    b.addEventListener("click",function(){ui.expCat=b.getAttribute("data-expcat");render()});
+  });
+  document.getElementById("drawExp").addEventListener("click",function(){
+    var pool=EXPERIENCES.filter(function(e){return ui.expCat==="すべて"||e.cat===ui.expCat});
+    var next=pool[Math.floor(Math.random()*pool.length)];
+    if(pool.length>1&&ui.expCurrent&&next.title===ui.expCurrent.title)
+      next=pool[(pool.indexOf(next)+1)%pool.length];
+    ui.expCurrent=next;render();
+  });
+  var saveBtn=document.getElementById("saveExp");
+  if(saveBtn)saveBtn.addEventListener("click",function(){
+    if(state.savedExperiences.some(function(s){return s.title===ui.expCurrent.title})){toast("すでにリストに入っています。");return}
+    var s=JSON.parse(JSON.stringify(ui.expCurrent));s.id=uid();
+    state.savedExperiences.push(s);save();toast("やってみたいリストに保存しました。");render();
+  });
+  var logBtn=document.getElementById("logExp");
+  if(logBtn)logBtn.addEventListener("click",function(){go("log");
+    setTimeout(function(){var t=document.getElementById("logText");
+      if(t)t.value="挑戦した："+ui.expCurrent.title+"。気づいたこと：";},50)});
+  document.querySelectorAll("[data-del-exp]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.savedExperiences=state.savedExperiences.filter(function(s){return s.id!==b.getAttribute("data-del-exp")});
+      save();render();
+    });
+  });
+}
+
+/* ============ プロジェクト ============ */
+function viewProject(){
+  return '<div class="card" style="margin-bottom:16px"><p class="kicker">Capability Projects</p><h2>能力・創造プロジェクト</h2>'+
+    '<p class="small muted">能力を実際の成果物に変えるための管理です。進捗は自己申告で、遅れを責めるものではありません。</p>'+
+    '<div class="row"><input type="text" id="newProject" placeholder="新しいプロジェクト名" style="flex:1;min-width:200px" aria-label="新しいプロジェクト名">'+
+    '<button class="btn" id="addProject">追加する</button></div></div>'+
+  '<div class="grid g2">'+state.projects.map(function(p){
+    return '<div class="card"><div class="row between"><h3 style="margin:0">'+esc(p.title)+'</h3>'+
+      '<span class="chip '+(p.progress>=100?"green":"")+'">'+esc(p.status)+'</span></div>'+
+      '<div class="bar"><i style="width:'+p.progress+'%"></i></div>'+
+      '<label>進捗 <span data-prog-label="'+p.id+'">'+p.progress+'</span>%</label>'+
+      '<input type="range" min="0" max="100" step="5" value="'+p.progress+'" data-prog="'+p.id+'" aria-label="'+esc(p.title)+'の進捗">'+
+      '<div class="field"><label>状態</label><select data-pfield="status" data-pid="'+p.id+'">'+
+        ["未着手","進行中","一時停止","完了"].map(function(s){
+          return '<option'+(p.status===s?" selected":"")+'>'+s+'</option>'}).join("")+'</select></div>'+
+      '<div class="field"><label>成果物</label><input type="text" data-pfield="outcome" data-pid="'+p.id+'" value="'+esc(p.outcome)+'" placeholder="できたもの・公開先など"></div>'+
+      '<div class="field"><label>学習内容</label><input type="text" data-pfield="learning" data-pid="'+p.id+'" value="'+esc(p.learning)+'" placeholder="分かったこと・身についたこと"></div>'+
+      '<div class="field"><label>次の一手（30分でできる大きさ）</label><input type="text" data-pfield="next" data-pid="'+p.id+'" value="'+esc(p.next)+'" placeholder="次にやる小さな一歩"></div>'+
+      '<div class="row"><button class="btn small-btn primary" data-save-project="'+p.id+'">保存する</button>'+
+      '<button class="btn small-btn ghost danger" data-del-project="'+p.id+'">削除</button></div></div>';
+  }).join("")+'</div>';
+}
+function bindProject(){
+  document.getElementById("addProject").addEventListener("click",function(){
+    var v=document.getElementById("newProject").value.trim();if(!v)return;
+    state.projects.push({id:uid(),title:v,progress:0,status:"未着手",outcome:"",learning:"",next:""});
+    save();render();toast("プロジェクトを追加しました。");
+  });
+  document.querySelectorAll("[data-prog]").forEach(function(r){
+    r.addEventListener("input",function(){
+      document.querySelector('[data-prog-label="'+r.getAttribute("data-prog")+'"]').textContent=r.value;
+    });
+  });
+  document.querySelectorAll("[data-save-project]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var id=b.getAttribute("data-save-project");
+      var p=state.projects.filter(function(x){return x.id===id})[0];if(!p)return;
+      p.progress=Number(document.querySelector('[data-prog="'+id+'"]').value);
+      document.querySelectorAll('[data-pid="'+id+'"]').forEach(function(el){
+        p[el.getAttribute("data-pfield")]=el.value});
+      if(p.progress>=100)p.status="完了";
+      save();render();toast("「"+p.title+"」を保存しました。");
+    });
+  });
+  document.querySelectorAll("[data-del-project]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.projects=state.projects.filter(function(x){return x.id!==b.getAttribute("data-del-project")});
+      save();render();
+    });
+  });
+}
+
+/* ============ 経済 ============ */
+function viewEconomy(){
+  var tot=state.economy.reduce(function(a,e){
+    a.revenue+=Number(e.revenue||0);a.profit+=Number(e.profit||0);
+    a.sales+=Number(e.sales||0);a.hours+=Number(e.hours||0);return a},
+    {revenue:0,profit:0,sales:0,hours:0});
+  return '<div class="grid g4" style="margin-bottom:16px">'+
+    [["売上合計",yen(tot.revenue)],["利益合計",yen(tot.profit)],["販売数",tot.sales+"件"],["作業時間",tot.hours+"時間"]]
+    .map(function(x){return '<div class="card"><p class="kicker">'+x[0]+'</p><div class="domain-num">'+x[1]+'</div></div>'}).join("")+
+  '</div><div class="grid g2">'+
+  '<div class="card"><p class="kicker">Economic Possibility</p><h2>経済的可能性を記録する</h2>'+
+    '<p class="small muted">家計簿ではなく、能力が価値に変わる過程の記録です。短期の売上だけでなく、再利用できる資産も残してください。</p>'+
+    '<div class="field"><label for="ecoType">種類</label><select id="ecoType">'+
+      ["収益アイデア","制作した商品","公開したコンテンツ","販売・売上","再利用可能な資産"]
+      .map(function(t){return "<option>"+t+"</option>"}).join("")+'</select></div>'+
+    '<div class="field"><label for="ecoTitle">タイトル</label><input type="text" id="ecoTitle" placeholder="例：電子書籍『〇〇』を公開"></div>'+
+    '<div class="grid g2"><div class="field"><label for="ecoSales">販売数</label><input type="number" id="ecoSales" min="0" value="0"></div>'+
+    '<div class="field"><label for="ecoHours">作業時間（時間）</label><input type="number" id="ecoHours" min="0" step="0.5" value="0"></div>'+
+    '<div class="field"><label for="ecoRevenue">売上（円）</label><input type="number" id="ecoRevenue" min="0" value="0"></div>'+
+    '<div class="field"><label for="ecoProfit">利益（円）</label><input type="number" id="ecoProfit" value="0"></div></div>'+
+    '<div class="field"><label for="ecoAsset">再利用可能な資産・メモ</label><input type="text" id="ecoAsset" placeholder="型・素材・仕組み・学びなど"></div>'+
+    '<button class="btn primary" id="addEco">記録する</button></div>'+
+  '<div class="card"><p class="kicker">Records</p><h2>記録一覧（'+state.economy.length+'件）</h2>'+
+    (state.economy.length?'<div class="table-wrap"><table><thead><tr><th>日付</th><th>種類</th><th>タイトル</th><th>販売数</th><th>売上</th><th>利益</th><th>時間</th><th></th></tr></thead><tbody>'+
+      state.economy.slice().reverse().map(function(e){
+        return '<tr><td data-l="日付">'+fmtShort(new Date(e.createdAt))+'</td><td data-l="種類">'+esc(e.type)+'</td>'+
+        '<td data-l="タイトル">'+esc(e.title)+(e.asset?'<br><span class="small muted">'+esc(e.asset)+'</span>':"")+'</td>'+
+        '<td data-l="販売数">'+e.sales+'</td><td data-l="売上">'+yen(e.revenue)+'</td><td data-l="利益">'+yen(e.profit)+'</td>'+
+        '<td data-l="作業時間">'+e.hours+'h</td>'+
+        '<td><button class="btn small-btn ghost danger" data-del-eco="'+e.id+'">削除</button></td></tr>'}).join("")+
+      '</tbody></table></div>'
+      :'<div class="empty">まだ記録がありません。<br>アイデアの段階から記録できます。</div>')+
+  '</div></div>';
+}
+function bindEconomy(){
+  document.getElementById("addEco").addEventListener("click",function(){
+    var title=document.getElementById("ecoTitle").value.trim();
+    if(!title){toast("タイトルを入れてください。");return}
+    state.economy.push({id:uid(),createdAt:new Date().toISOString(),
+      type:document.getElementById("ecoType").value,title:title,
+      sales:Number(document.getElementById("ecoSales").value||0),
+      hours:Number(document.getElementById("ecoHours").value||0),
+      revenue:Number(document.getElementById("ecoRevenue").value||0),
+      profit:Number(document.getElementById("ecoProfit").value||0),
+      asset:document.getElementById("ecoAsset").value.trim()});
+    save();render();toast("経済の記録を追加しました。");
+  });
+  document.querySelectorAll("[data-del-eco]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.economy=state.economy.filter(function(x){return x.id!==b.getAttribute("data-del-eco")});
+      save();render();
+    });
+  });
+}
+
+/* ============ 成長マップ ============ */
+function radarSVG(values){
+  var cx=150,cy=140,R=95;
+  function pt(i,v){var a=-Math.PI/2+i*Math.PI/2;return (cx+Math.cos(a)*R*v/10)+","+(cy+Math.sin(a)*R*v/10)}
+  var rings=[2.5,5,7.5,10].map(function(r){
+    return '<polygon points="'+[0,1,2,3].map(function(i){return pt(i,r)}).join(" ")+
+      '" fill="none" stroke="rgba(148,178,255,.22)"/>'}).join("");
+  var labels=DOMAINS.map(function(d,i){
+    var a=-Math.PI/2+i*Math.PI/2;
+    var x=cx+Math.cos(a)*(R+26),y=cy+Math.sin(a)*(R+20);
+    return '<text x="'+x+'" y="'+y+'" fill="'+d.color+'" font-size="13" text-anchor="middle">'+d.name.split("の")[0]+'</text>'}).join("");
+  var poly=values?'<polygon points="'+DOMAINS.map(function(d,i){return pt(i,values[d.id])}).join(" ")+
+    '" fill="rgba(125,215,240,.22)" stroke="#7dd7f0" stroke-width="2"/>':"";
+  return '<svg viewBox="0 0 300 285" style="width:100%;max-width:380px;display:block;margin:0 auto" role="img" aria-label="4領域の自己評価レーダー">'+rings+poly+labels+'</svg>';
+}
+function viewGrowth(){
+  var g=latestGrowth();
+  var cur=g?g.values:{mind:5,ability:5,social:5,economy:5};
+  var trend=state.growth.length?
+    '<div class="table-wrap"><table><thead><tr><th>日付</th><th>週</th>'+DOMAINS.map(function(d){return "<th>"+d.name+"</th>"}).join("")+'</tr></thead><tbody>'+
+    state.growth.map(function(s){return "<tr><td data-l='日付'>"+fmt(new Date(s.date))+"</td><td data-l='週'>第"+s.week+"週</td>"+
+      DOMAINS.map(function(d){return '<td data-l="'+d.name+'">'+s.values[d.id]+"</td>"}).join("")+"</tr>"}).join("")+
+    "</tbody></table></div>"
+    :'<div class="empty">自己評価の記録はまだありません。</div>';
+  return '<div class="grid g2"><div class="card"><p class="kicker">Growth Map</p><h2>4領域の自己評価</h2>'+
+    '<p class="small muted">数値は自己申告です。AIが根拠なく精神的成長を数値化することはしません。今の感覚を、0〜10で置いてください。</p>'+
+    radarSVG(g?g.values:null)+
+    DOMAINS.map(function(d){
+      return '<div class="field"><label>'+d.name+'（'+d.desc+'）：<b data-glabel="'+d.id+'">'+cur[d.id]+'</b> / 10</label>'+
+      '<input type="range" min="0" max="10" step="1" value="'+cur[d.id]+'" data-growth="'+d.id+'" aria-label="'+d.name+'の自己評価"></div>'}).join("")+
+    '<button class="btn primary" id="saveGrowth">今週の自己評価として保存</button></div>'+
+  '<div class="card"><p class="kicker">Weekly Trend</p><h2>週次推移</h2>'+trend+
+    '<p class="small muted">上がる週も、下がる週も、どちらも情報です。数値そのものより、変化の理由を記録に残すことが大切です。</p></div></div>';
+}
+function bindGrowth(){
+  document.querySelectorAll("[data-growth]").forEach(function(r){
+    r.addEventListener("input",function(){
+      document.querySelector('[data-glabel="'+r.getAttribute("data-growth")+'"]').textContent=r.value;
+    });
+  });
+  document.getElementById("saveGrowth").addEventListener("click",function(){
+    var values={};
+    document.querySelectorAll("[data-growth]").forEach(function(r){
+      values[r.getAttribute("data-growth")]=Number(r.value)});
+    var info=todayInfo();
+    state.growth.push({date:new Date().toISOString(),week:weekOfDay(info.day),values:values});
+    save();renderHero();render();toast("自己評価を保存しました。");
+  });
+}
+
+/* ============ 総括レポート ============ */
+function buildReport(){
+  var info=todayInfo();
+  var logs=state.logs;
+  function catList(c){return logs.filter(function(l){return l.category===c})}
+  function lines(list,empty){return list.length?list.map(function(l){return "- "+l.summary}).join("\n"):"- "+empty}
+  var kw=keywords(logs);
+  var tot=state.economy.reduce(function(a,e){a.revenue+=Number(e.revenue||0);a.profit+=Number(e.profit||0);return a},{revenue:0,profit:0});
+  var gFirst=state.growth[0],gLast=latestGrowth();
+  var growthText=(gFirst&&gLast)?DOMAINS.map(function(d){
+    return "- "+d.name+"："+gFirst.values[d.id]+" → "+gLast.values[d.id]+"（自己評価）"}).join("\n")
+    :"- 自己評価の記録が不足しています。";
+  var reflections=PHASES.map(function(p,i){
+    return state.phaseReflections[i]?"- "+p.name+"："+state.phaseReflections[i]:null}).filter(Boolean);
+  return "# THE NEXT VERSION 100日目の総括レポート\n\n"+
+  "期間："+fmt(startDate())+" 〜 "+fmt(addDays(startDate(),99))+"（現在 DAY "+info.day+"）\n"+
+  "記録：ライフログ "+logs.length+"件\n\n"+
+  "## 1. 100日間の主要な出来事\n"+lines(logs.slice(0,12),"記録がまだありません。")+"\n\n"+
+  "## 2. 最も大きかった発見\n"+lines(catList("発見"),"発見の記録がまだありません。")+"\n\n"+
+  "## 3. 思考や価値観の変化\n"+
+    (kw.length?"- よく出た言葉："+kw.map(function(k){return k.word}).join("、")+"\n":"")+
+    (reflections.length?reflections.join("\n"):"- フェーズの振り返りがまだありません。")+"\n\n"+
+  "## 4. 新しく身につけた能力\n"+lines([].concat(catList("学習"),catList("成功")),"学習・成功の記録がまだありません。")+"\n\n"+
+  "## 5. 生み出した作品や成果\n"+
+    (state.projects.filter(function(p){return p.outcome||p.progress>0}).length?
+      state.projects.filter(function(p){return p.outcome||p.progress>0})
+        .map(function(p){return "- "+p.title+"（進捗"+p.progress+"%）"+(p.outcome?"："+p.outcome:"")}).join("\n")
+      :"- プロジェクトの成果物がまだ記録されていません。")+"\n\n"+
+  "## 6. 他者や社会に与えた影響\n"+lines(catList("人との出会い"),"人との出会いの記録がまだありません。")+"\n\n"+
+  "## 7. 経済的な実験結果\n"+
+    (state.economy.length?state.economy.map(function(e){
+      return "- "+e.title+"（"+e.type+"／売上"+yen(e.revenue)+"／利益"+yen(e.profit)+"）"}).join("\n")+
+      "\n- 合計：売上"+yen(tot.revenue)+"、利益"+yen(tot.profit)
+      :"- 経済の記録がまだありません。")+"\n\n"+
+  "## 8. 自分でも気づいていなかった可能性\n"+
+    lines([].concat(catList("偶然の出来事"),catList("挑戦")),"偶然・挑戦の記録がまだありません。")+
+    "\n\n4領域の自己評価の変化：\n"+growthText+"\n\n"+
+  "## 9. 次の3年間の人生戦略\n"+
+    "- 続けること：（記録を読み返して、ここに書く）\n"+
+    "- やめること：（記録を読み返して、ここに書く）\n"+
+    "- 伸ばす領域："+DOMAINS.map(function(d){return d.name}).join("／")+" のうち、最も心が動くもの\n"+
+    "- 最初の一歩：30分でできる大きさで1つ決める\n\n"+
+  "---\n「自分の可能性に、まだ終わりを設定しない。」\n";
+}
+function viewReport(){
+  var info=todayInfo();
+  return '<div class="card"><p class="kicker">Final Report</p><h2>100日目の総括レポート</h2>'+
+    '<p class="small muted">記録から9項目を組み立てます。'+(info.day<100?"今はDAY "+info.day+"なので、途中経過としても保存できます。":"")+
+    'Markdownで保存し、印刷やPDF化にも使えます。記録にないことは書きません。</p>'+
+    '<div class="row" style="margin-bottom:14px"><button class="btn primary" id="dlReport">Markdownで保存</button>'+
+    '<button class="btn" id="copyReport">コピーする</button></div>'+
+    '<pre class="report" id="reportText">'+esc(buildReport())+'</pre></div>';
+}
+function bindReport(){
+  document.getElementById("dlReport").addEventListener("click",function(){
+    download("the-next-version-report.md",buildReport(),"text/markdown");
+    toast("総括レポートを保存しました。");
+  });
+  document.getElementById("copyReport").addEventListener("click",function(){
+    if(navigator.clipboard)navigator.clipboard.writeText(buildReport()).then(function(){toast("レポートをコピーしました。")});
+    else toast("このブラウザではコピーできません。Markdown保存をお使いください。");
+  });
+}
+
+/* ============ 書き出し・GitHub ============ */
+function download(name,content,type){
+  var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
+function viewData(){
+  return '<div class="grid g2">'+
+  '<div class="card"><p class="kicker">Export / Import</p><h2>データの書き出し・読み込み</h2>'+
+    '<p class="small muted">データはこの端末のブラウザ内にだけあります。端末を変えるときや、バックアップにはJSONを使ってください。</p>'+
+    '<div class="row"><button class="btn primary" id="dlJSON">JSONで書き出す</button>'+
+    '<button class="btn" id="dlCSV">ライフログをCSVで書き出す</button></div>'+
+    '<div class="field" style="margin-top:16px"><label>JSONを読み込む（現在のデータと置き換わります）</label>'+
+    '<label class="btn" style="display:inline-flex;align-items:center;margin:0">ファイルを選ぶ<input type="file" id="importJSON" accept="application/json,.json" hidden></label></div>'+
+    '<div class="field"><label for="startDateInput">開始日（DAY 1）</label>'+
+    '<input type="date" id="startDateInput" value="'+esc(state.settings.startDate)+'"></div>'+
+    '<button class="btn small-btn" id="saveStart">開始日を変更する</button>'+
+    '<hr style="border:none;border-top:1px solid var(--line);margin:20px 0">'+
+    '<button class="btn ghost danger" id="resetData">この端末のデータをすべて消す</button>'+
+    '<p class="small faint">消す前に、JSONの書き出しをおすすめします。</p></div>'+
+  '<div class="card"><p class="kicker">GitHub Pages</p><h2>GitHubに置いて使う</h2>'+
+    '<p class="small muted">このアプリは1ファイルのHTMLです。サーバーもAPIキーも不要で、ブラウザだけで動きます。</p>'+
+    '<div class="row"><button class="btn primary" id="dlHTML">単体HTMLをダウンロード</button></div>'+
+    '<ol class="steps small">'+
+    '<li>上のボタンでHTMLを保存し、ファイル名を <code>index.html</code> にします。</li>'+
+    '<li>GitHubで新しいリポジトリを作り、<code>index.html</code> をアップロードします（Add file → Upload files）。</li>'+
+    '<li>リポジトリの <b>Settings → Pages</b> で、Branch を <code>main</code> / <code>(root)</code> にして保存します。</li>'+
+    '<li>表示されたURLを開けば、スマホでもパソコンでも使えます。ホーム画面に追加するとアプリのように開けます。</li>'+
+    '</ol>'+
+    '<p class="small muted">注意：記録データはHTMLファイルには含まれず、開いた端末・ブラウザごとに保存されます。端末を移るときは、JSONを書き出して新しい端末で読み込んでください。GitHub PagesのURLを知っている人はページ自体は開けますが、あなたの記録はあなたの端末の中だけにあります。</p>'+
+  '</div></div>';
+}
+function bindData(){
+  document.getElementById("dlJSON").addEventListener("click",function(){
+    download("the-next-version-data.json",JSON.stringify(state,null,2),"application/json");
+    toast("JSONを書き出しました。");
+  });
+  document.getElementById("dlCSV").addEventListener("click",function(){
+    var rows=[["日時","DAY","カテゴリー","記録","要約","問いかけ"].map(csvCell).join(",")];
+    state.logs.forEach(function(l){
+      rows.push([l.createdAt,dayOfDate(l.createdAt),l.category,l.text,l.summary,l.question].map(csvCell).join(","))});
+    download("the-next-version-lifelog.csv","﻿"+rows.join("\r\n"),"text/csv;charset=utf-8");
+    toast("CSVを書き出しました。");
+  });
+  document.getElementById("importJSON").addEventListener("change",function(e){
+    var file=e.target.files[0];if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{var s=JSON.parse(reader.result);
+        if(!s||!Array.isArray(s.logs))throw new Error("形式が違います");
+        var d=defaultState();for(var k in d){if(s[k]===undefined)s[k]=d[k]}
+        state=s;save();renderHero();render();toast("データを読み込みました。");
+      }catch(err){toast("読み込めませんでした。書き出したJSONファイルか確認してください。")}
+    };
+    reader.readAsText(file);
+  });
+  document.getElementById("saveStart").addEventListener("click",function(){
+    var v=document.getElementById("startDateInput").value;
+    if(!v)return;state.settings.startDate=v;save();renderHero();render();
+    toast("開始日を変更しました。");
+  });
+  document.getElementById("dlHTML").addEventListener("click",function(){
+    download("index.html","<!doctype html>\n"+document.documentElement.outerHTML,"text/html;charset=utf-8");
+    toast("単体HTMLを保存しました。GitHubにそのまま置けます。");
+  });
+  document.getElementById("resetData").addEventListener("click",function(){
+    if(this.dataset.armed){state=defaultState();save();ui.expCurrent=null;renderHero();render();
+      toast("データを消しました。新しい100日間を始められます。");}
+    else{this.dataset.armed="1";this.textContent="本当に消しますか？もう一度押すと消えます";
+      var btn=this;setTimeout(function(){delete btn.dataset.armed;
+        btn.textContent="この端末のデータをすべて消す"},4000);}
+  });
+}
+
+/* ============ 描画 ============ */
+var RENDER={home:viewHome,log:viewLog,analysis:viewAnalysis,quest:viewQuest,exp:viewExp,
+  project:viewProject,economy:viewEconomy,growth:viewGrowth,report:viewReport,data:viewData};
+var BIND={log:bindLog,analysis:bindAnalysis,quest:bindQuest,exp:bindExp,
+  project:bindProject,economy:bindEconomy,growth:bindGrowth,report:bindReport,data:bindData};
+function render(){
+  var main=document.getElementById("main");
+  main.innerHTML='<section class="view active" aria-label="'+
+    VIEWS.filter(function(v){return v.id===currentView})[0].label+'">'+RENDER[currentView]()+"</section>";
+  if(BIND[currentView])BIND[currentView]();
+  main.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click",function(){go(b.getAttribute("data-go"))});
+  });
+  main.querySelectorAll("[data-del-log]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.logs=state.logs.filter(function(l){return l.id!==b.getAttribute("data-del-log")});
+      save();renderHero();render();toast("記録を削除しました。");
+    });
+  });
+  main.querySelectorAll("[data-edit-log]").forEach(function(b){
+    b.addEventListener("click",function(){
+      ui.editingLog=b.getAttribute("data-edit-log");
+      var l=state.logs.filter(function(x){return x.id===ui.editingLog})[0];
+      ui.photoData=l&&l.photo?l.photo:null;
+      if(currentView!=="log")go("log");else render();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+}
+
+/* 星空（装飾のみ・軽量） */
+(function(){
+  var c=document.getElementById("stars"),ctx=c.getContext("2d");
+  function draw(){
+    c.width=window.innerWidth;c.height=window.innerHeight;
+    ctx.clearRect(0,0,c.width,c.height);
+    for(var i=0;i<140;i++){
+      var x=(Math.sin(i*127.1)*43758.5453%1+1)%1*c.width;
+      var y=(Math.sin(i*311.7)*12543.123%1+1)%1*c.height;
+      var r=(i%3)*0.5+0.4;
+      ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fillStyle="rgba(210,225,255,"+(0.25+(i%5)*0.12)+")";ctx.fill();
+    }
+  }
+  draw();window.addEventListener("resize",draw);
+})();
+
+renderTabs();renderHero();render();
+</script>
+</body>
+</html>
