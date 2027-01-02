@@ -242,10 +242,66 @@ var PROJECT_SEED = [
   "知識や経験のコンテンツ化","業務改善ツールの開発","AIを使った新しい収益モデルの実験"
 ];
 
+/* ============ 感情の観察 ============ */
+var BODY_SENSATIONS = ["胃が重い・冷たい","胸が締めつけられる","胸が温かい","身体が軽い・弾む",
+  "肩や顎に力が入る","特に身体感覚はない","喉が詰まる・声が出にくい","涙が出そう",
+  "頭が重い・ぼんやりする","呼吸が浅い","手足が冷たい・震える","お腹が温かい・ゆるむ"];
+var EMOTION_GROUPS = [
+  {name:"嫌だ",words:["不快","嫌悪","拒絶感"]},
+  {name:"悲しい",words:["悲しみ","喪失感","寂しさ","失望","孤独"]},
+  {name:"怒り",words:["怒り","憤り","悔しさ","憤慨","苛立ち"]},
+  {name:"不安",words:["不安","心配","恐怖","予期不安","警戒"]},
+  {name:"嬉しい",words:["喜び","安堵","安心","誇らしさ","充実感","幸福感","期待","感謝"]},
+  {name:"モヤモヤ",words:["葛藤","違和感","嫉妬","罪悪感"]}
+];
+var EMOTION_UNKNOWN = "まだ分からない";
+var EMOTION_WORD_COUNT = 30;
+var EMOTION_QUESTIONS = {
+  "嫌だ":"この「嫌だ」は、何を守ろうとしている気持ちですか？",
+  "悲しい":"失われたもの・届かなかったものは、何でしたか？",
+  "怒り":"本当は、どう扱ってほしかったですか？",
+  "不安":"今いちばん心配なのは、何ですか？",
+  "嬉しい":"この嬉しさは、あなたの何が満たされた証拠ですか？",
+  "モヤモヤ":"まだ言葉になっていない気持ちは、どんな色をしていますか？"
+};
+function emotionGroupOf(word){
+  for(var i=0;i<EMOTION_GROUPS.length;i++){
+    if(EMOTION_GROUPS[i].words.indexOf(word)>=0)return EMOTION_GROUPS[i].name;
+  }
+  return null;
+}
+function emotionReflection(n){
+  var words=n.emotions||[];
+  if(words.length===1&&words[0]===EMOTION_UNKNOWN){
+    return "私は今、"+(n.body&&n.body.length?"「"+n.body.join("」「")+"」という身体の感覚と一緒に、":"")+
+      "「まだ分からない」なんだな。分からないまま観察できたこと自体が、立派な観察です。問いかけ：この「分からない」は、どんな感じの分からなさですか？";
+  }
+  var q=null;
+  for(var i=0;i<words.length;i++){
+    var g=emotionGroupOf(words[i]);
+    if(g&&EMOTION_QUESTIONS[g]){q=EMOTION_QUESTIONS[g];break}
+  }
+  if(!q)q="この気持ちは、あなたに何を伝えようとしていますか？";
+  var bodyTxt=(n.body&&n.body.length)?"「"+n.body.join("」「")+"」という身体の感覚があって、":"";
+  return "私は今、"+bodyTxt+"「"+words.join("」「")+"」なんだな。問いかけ："+q;
+}
+function emotionNoteText(n){
+  var d=new Date(n.createdAt);
+  return "【感情観察 "+fmt(d)+" DAY "+Math.min(100,Math.max(1,dayOfDate(n.createdAt)))+"】\n"+
+    "身体の感覚："+(n.body&&n.body.length?n.body.join("、"):"（なし）")+(n.bodyFree?"（"+n.bodyFree+"）":"")+"\n"+
+    "近い感情："+(n.emotions||[]).join("、")+"（強さ "+n.intensity+"/10）\n"+
+    (n.trigger?"きっかけ："+n.trigger+"\n":"")+
+    (n.need?"本当は何を求めている？："+n.need+"\n":"")+
+    "受け止め："+(n.reflection||"");
+}
+function emotionNotesOfWeek(w){
+  return state.emotionNotes.filter(function(n){return weekOfDay(dayOfDate(n.createdAt))===w});
+}
+
 /* ============ 状態 ============ */
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function defaultState(){
-  return {logs:[],weeklyDone:{},phaseReflections:{},savedExperiences:[],
+  return {logs:[],emotionNotes:[],weeklyDone:{},phaseReflections:{},savedExperiences:[],
     projects:PROJECT_SEED.map(function(t){return{id:uid()+t.length,title:t,progress:0,status:"未着手",outcome:"",learning:"",next:""}}),
     economy:[],growth:[],settings:{startDate:START_DEFAULT}};
 }
@@ -328,13 +384,14 @@ function keywords(logs){
 
 /* ============ ナビゲーション ============ */
 var VIEWS=[
-  {id:"home",label:"ホーム"},{id:"log",label:"ライフログ"},{id:"analysis",label:"週次分析"},
+  {id:"home",label:"ホーム"},{id:"log",label:"ライフログ"},{id:"emotion",label:"感情"},{id:"analysis",label:"週次分析"},
   {id:"quest",label:"クエスト"},{id:"exp",label:"予想外の体験"},{id:"project",label:"プロジェクト"},
   {id:"economy",label:"経済の記録"},{id:"growth",label:"成長マップ"},{id:"report",label:"総括レポート"},
   {id:"data",label:"書き出し・GitHub"}
 ];
 var currentView="home";
-var ui={logFilter:"すべて",expCat:"すべて",expCurrent:null,analysisWeek:null,questWeek:null,editingLog:null,photoData:null};
+var ui={logFilter:"すべて",expCat:"すべて",expCurrent:null,analysisWeek:null,questWeek:null,editingLog:null,photoData:null,
+  emotionBody:[],emotionWords:[],emotionIntensity:6,editingEmotion:null,emoTrigger:"",emoNeed:"",emoBodyFree:""};
 
 function renderTabs(){
   document.getElementById("tabs").innerHTML=VIEWS.map(function(v){
@@ -410,6 +467,15 @@ function viewHome(){
          '<div class="bar mini-bar"><i style="width:'+(v*10)+'%;background:'+d.color+'"></i></div>'+
          '<p class="small muted">'+esc(d.desc)+'</p>')+'</div>';
     }).join("")+'</div>'+
+  (function(){var en=state.emotionNotes.slice().reverse()[0];
+    return '<div class="card" style="margin-top:16px"><p class="kicker">今日の感情観察</p><h2>分けることは、分かること</h2>'+
+    (en?'<p>直近の観察：DAY '+Math.min(100,Math.max(1,dayOfDate(en.createdAt)))+' ・ '+
+        fmt(new Date(en.createdAt))+' ・ 強さ '+en.intensity+'/10（全'+state.emotionNotes.length+'回）<br>'+
+        '<span class="chip '+(en.emotions[0]===EMOTION_UNKNOWN?"violet":"rose")+'">'+esc(en.emotions.join("、"))+'</span>'+
+        (en.body&&en.body.length?' <span class="small muted">'+esc(en.body.join("、"))+'</span>':"")+'</p>'
+       :'<p class="muted">まだ感情観察の記録はありません。身体の感覚から、感情に名前をつけてみましょう。1日1つ、30秒で大丈夫です。</p>')+
+    '<div class="row"><button class="btn primary" data-go="emotion">感情観察ノートを開く</button></div></div>';
+  })()+
   '<div class="grid g2" style="margin-top:16px">'+
     '<div class="card"><p class="kicker">Recent Discoveries</p><h2>最近の発見・記録</h2>'+
       (recent.length?'<div class="list">'+recent.map(logItemHTML).join("")+'</div>'
@@ -522,8 +588,165 @@ function bindLog(){
   });
 }
 
+/* ============ 感情 ============ */
+function emotionFormHTML(){
+  var editing=ui.editingEmotion?state.emotionNotes.filter(function(n){return n.id===ui.editingEmotion})[0]:null;
+  var body=ui.emotionBody||[];
+  var words=ui.emotionWords||[];
+  var intensity=ui.emotionIntensity==null?6:ui.emotionIntensity;
+  var bodyChips=BODY_SENSATIONS.map(function(b){
+    var on=body.indexOf(b)>=0;
+    return '<button type="button" class="btn small-btn" data-emo-body="'+esc(b)+'" aria-pressed="'+on+'">'+esc(b)+'</button>';
+  }).join("");
+  var wordChips=EMOTION_GROUPS.map(function(g){
+    return '<p class="small" style="margin:12px 0 6px"><b>'+esc(g.name)+'</b></p><div class="quick">'+
+      g.words.map(function(w){
+        var on=words.indexOf(w)>=0;
+        return '<button type="button" data-emo-word="'+esc(w)+'" aria-pressed="'+on+'">'+esc(w)+'</button>';
+      }).join("")+'</div>';
+  }).join("");
+  var unknownOn=words.indexOf(EMOTION_UNKNOWN)>=0;
+  return '<div class="card"><p class="kicker">Emotion Observation</p><h2>'+(editing?"観察を編集する":"今日の感情観察ノート")+'</h2>'+
+    '<p class="small muted">分けることは、分かること。毎日ひとつ、身体から自分の内側を探ってみましょう。最初から正解を見つける必要はありません。「まだ分からない」も立派な観察です。</p>'+
+    '<div class="field"><label>① 身体にはどんな感覚がある？（いくつでも選べます）</label><div class="quick">'+bodyChips+'</div>'+
+    '<div class="field" style="margin-top:10px"><input type="text" id="emoBodyFree" placeholder="その他の感覚（自由に）" value="'+esc(ui.emoBodyFree||"")+'"></div></div>'+
+    '<div class="field"><label>② 近い感情はどれ？（いくつでも選べます）</label>'+wordChips+
+    '<div class="quick" style="margin-top:10px"><button type="button" data-emo-word="'+esc(EMOTION_UNKNOWN)+'" aria-pressed="'+unknownOn+'">'+esc(EMOTION_UNKNOWN)+'</button></div></div>'+
+    '<div class="field"><label>③ 感情の強さは？：<b id="emoIntensityLabel">'+intensity+'</b> / 10</label>'+
+    '<input type="range" id="emoIntensity" min="1" max="10" step="1" value="'+intensity+'" aria-label="感情の強さ">'+
+    '<div class="row between small faint"><span>穏やか</span><span>非常に強い</span></div></div>'+
+    '<div class="field"><label for="emoTrigger">④ 何がきっかけだった？</label>'+
+    '<textarea id="emoTrigger" placeholder="例：大切に扱われなかった気がした。期待していた返事が来なかった。">'+esc(ui.emoTrigger||"")+'</textarea></div>'+
+    '<div class="field"><label for="emoNeed">⑤ 本当は何を求めている？</label>'+
+    '<textarea id="emoNeed" placeholder="例：認めてほしかった。安心できる場所がほしかった。">'+esc(ui.emoNeed||"")+'</textarea></div>'+
+    '<div class="row"><button class="btn primary" id="saveEmotion">'+(editing?"更新する":"観察を記録する")+'</button>'+
+    (editing?'<button class="btn ghost" id="cancelEmotionEdit">編集をやめる</button>':"")+'</div>'+
+  '</div>';
+}
+function emotionStatsHTML(){
+  var notes=state.emotionNotes;
+  if(!notes.length)return '<div class="empty">まだ観察の記録がありません。1日1つから始められます。</div>';
+  var wordSet={},wordCount={},bodyCount={};
+  notes.forEach(function(n){
+    (n.emotions||[]).forEach(function(w){wordSet[w]=1;wordCount[w]=(wordCount[w]||0)+1});
+    (n.body||[]).forEach(function(b){bodyCount[b]=(bodyCount[b]||0)+1});
+  });
+  function top(m){return Object.keys(m).sort(function(a,b){return m[b]-m[a]}).slice(0,3)
+    .map(function(k){return k+"（"+m[k]+"回）"}).join("、")}
+  var recent=notes.slice(-7);
+  var bars=recent.map(function(n){
+    return '<div style="flex:1;text-align:center"><div style="height:'+(n.intensity*12)+'px;background:linear-gradient(180deg,var(--cyan),var(--violet));border-radius:6px 6px 0 0"></div><div class="small faint">'+n.intensity+'</div></div>'}).join("");
+  var avg=Math.round(notes.reduce(function(a,n){return a+n.intensity},0)/notes.length*10)/10;
+  return '<div class="grid g3">'+
+    '<div><div class="domain-num">'+notes.length+'</div><p class="small muted">観察回数</p></div>'+
+    '<div><div class="domain-num">'+Object.keys(wordSet).length+'<span class="small muted"> / '+EMOTION_WORD_COUNT+'語</span></div><p class="small muted">使った感情の言葉</p></div>'+
+    '<div><div class="domain-num">'+avg+'</div><p class="small muted">強さの平均（/10）</p></div></div>'+
+    '<p class="small">よく現れる感情の言葉：'+(top(wordCount)||"—")+'</p>'+
+    '<p class="small">よく現れる身体感覚：'+(top(bodyCount)||"—")+'</p>'+
+    '<p class="small muted">最近の強さの移り変わり</p><div style="display:flex;gap:6px;align-items:flex-end;height:150px">'+bars+'</div>';
+}
+function emotionNoteItemHTML(n){
+  var d=new Date(n.createdAt);
+  return '<article class="log-item"><div class="row between"><span class="chip rose">'+esc((n.emotions||[]).join("、"))+'</span>'+
+    '<span class="small faint">'+fmt(d)+' ・ DAY '+Math.min(100,Math.max(1,dayOfDate(n.createdAt)))+' ・ 強さ '+n.intensity+'/10</span></div>'+
+    ((n.body&&n.body.length)?'<p class="small">身体の感覚：'+esc(n.body.join("、"))+(n.bodyFree?"（"+esc(n.bodyFree)+"）":"")+'</p>':"")+
+    (n.trigger?'<p class="small">きっかけ：'+esc(n.trigger)+'</p>':"")+
+    (n.need?'<p class="small">本当は何を求めている？：'+esc(n.need)+'</p>':"")+
+    '<p class="small" style="color:var(--violet)">受け止め：'+esc(n.reflection||"")+'</p>'+
+    '<div class="row"><button class="btn small-btn ghost" data-copy-emo="'+n.id+'">記録をコピー</button>'+
+    '<button class="btn small-btn ghost" data-edit-emo="'+n.id+'">編集</button>'+
+    '<button class="btn small-btn ghost danger" data-del-emo="'+n.id+'">削除</button></div></article>';
+}
+function viewEmotion(){
+  var notes=state.emotionNotes.slice().reverse();
+  return '<div class="grid g2">'+emotionFormHTML()+
+  '<div class="card"><p class="kicker">Accumulation</p><h2>観察の積み重ね</h2>'+emotionStatsHTML()+
+    '<hr style="border:none;border-top:1px solid var(--line);margin:20px 0">'+
+    '<h3>感情を分けるということ</h3>'+
+    '<p class="small"><b>名前がつくと、感情は扱えるようになる</b><br>最初は「嫌だ」「モヤモヤする」という感覚しかありません。でも、感情の語彙が増えると分化していきます。「私は怒っている」と思っていたものが、実は「大切に扱われなかったことへの悲しみ」だったと気づくことがあります。感情を分けることは、自分の内側で何が起きているかを理解することにつながります。</p>'+
+    '<p class="small"><b>身体感覚と言葉を結びつける</b><br>感情は、頭の中だけで発生するものではありません。身体にも現れます。胃が重たくズーンと冷たい、ウキウキしてジャンプしたくなる、胸のあたりが静かに温かい。ただし、身体感覚と感情は一対一ではありません。同じ胃の重さでも、悲しみだったり、不安だったり、疲労だったりします。感情に言葉を与える働きを、心理学では「感情ラベリング（Affect Labeling）」と呼びます。</p>'+
+    '<p class="small"><b>感情を理解すると、自分との関係が変わる</b><br>「どうして私はこんなことで落ち込むんだろう」「もっと強くならなければ」から、「私は今、悲しいんだな」「期待していたから、失望したんだな」「本当は認めてほしかったんだな」という理解に変わります。すると、自分を責める必要がなくなってきます。感情は、自分を困らせる邪魔者ではなく、自分の価値観や欲求、大切にしているものを知らせてくれる情報です。感情に従うことと、感情を理解することは違います。理解できれば、感情に振り回されずに、自分で行動を選びやすくなります。</p>'+
+    '<p class="small"><b>過去の経験の意味も変わってくる</b><br>感情の語彙が増えると、昔の自分が「弱かった」「見る目がなかった」と思っていた出来事も、「あのときは孤独だった」「誰かに認めてほしかった」「安心できる居場所を求めていた」と違う解釈ができるようになります。過去の自分を責めるのではなく、理解できるようになる。これは自己理解の大きな進歩です。</p>'+
+    '<div class="quote">もし、あなたの感情がすべてあなたに何かを伝えようとしているとしたら、あなたは今まで、どんな感情の声を聞き逃してきたと思いますか？</div>'+
+    '<button class="btn small-btn" id="saveEmotionQuestion">この問いをライフログに残す</button>'+
+  '</div></div>'+
+  '<div class="card" style="margin-top:16px"><p class="kicker">Past Observations</p><h2>過去の観察（'+state.emotionNotes.length+'件）</h2>'+
+    (notes.length?'<div class="list">'+notes.map(emotionNoteItemHTML).join("")+'</div>'
+      :'<div class="empty">まだ観察の記録がありません。</div>')+
+  '</div>';
+}
+function bindEmotion(){
+  function toggleChip(btn,arr){
+    var v=btn.getAttribute(arr==="body"?"data-emo-body":"data-emo-word");
+    var list=arr==="body"?ui.emotionBody:ui.emotionWords;
+    var i=list.indexOf(v);
+    if(i>=0)list.splice(i,1);else list.push(v);
+    btn.setAttribute("aria-pressed",i<0?"true":"false");
+  }
+  document.querySelectorAll("[data-emo-body]").forEach(function(b){
+    b.addEventListener("click",function(){toggleChip(b,"body")});
+  });
+  document.querySelectorAll("[data-emo-word]").forEach(function(b){
+    b.addEventListener("click",function(){toggleChip(b,"word")});
+  });
+  var range=document.getElementById("emoIntensity");
+  range.addEventListener("input",function(){
+    ui.emotionIntensity=Number(range.value);
+    document.getElementById("emoIntensityLabel").textContent=range.value;
+  });
+  var cancel=document.getElementById("cancelEmotionEdit");
+  if(cancel)cancel.addEventListener("click",function(){
+    ui.editingEmotion=null;ui.emotionBody=[];ui.emotionWords=[];ui.emotionIntensity=6;
+    ui.emoTrigger="";ui.emoNeed="";ui.emoBodyFree="";render();
+  });
+  document.getElementById("saveEmotion").addEventListener("click",function(){
+    var words=(ui.emotionWords||[]).slice();
+    var body=(ui.emotionBody||[]).slice();
+    if(!words.length&&!body.length){
+      toast("身体の感覚か、近い感情のどちらか1つでも選んでください。");return}
+    if(!words.length)words=[EMOTION_UNKNOWN];
+    var note={
+      id:ui.editingEmotion||uid(),
+      createdAt:ui.editingEmotion?
+        (state.emotionNotes.filter(function(n){return n.id===ui.editingEmotion})[0]||{}).createdAt||new Date().toISOString()
+        :new Date().toISOString(),
+      body:body,bodyFree:document.getElementById("emoBodyFree").value.trim(),
+      emotions:words,intensity:Number(document.getElementById("emoIntensity").value),
+      trigger:document.getElementById("emoTrigger").value.trim(),
+      need:document.getElementById("emoNeed").value.trim()
+    };
+    note.reflection=emotionReflection(note);
+    if(ui.editingEmotion){
+      var old=state.emotionNotes.filter(function(n){return n.id===ui.editingEmotion})[0];
+      if(old){for(var k in note)old[k]=note[k]}
+      toast("観察を更新しました。");
+    }else{
+      state.emotionNotes.push(note);
+      toast("観察を記録しました。");
+    }
+    ui.editingEmotion=null;ui.emotionBody=[];ui.emotionWords=[];ui.emotionIntensity=6;
+    ui.emoTrigger="";ui.emoNeed="";ui.emoBodyFree="";
+    save();renderHero();render();
+  });
+  document.getElementById("saveEmotionQuestion").addEventListener("click",function(){
+    var q="もし、あなたの感情がすべてあなたに何かを伝えようとしているとしたら、あなたは今まで、どんな感情の声を聞き逃してきたと思いますか？";
+    state.logs.push({id:uid(),createdAt:new Date().toISOString(),text:"感情の問い："+q,
+      category:"疑問",summary:"聞き逃してきた感情の声について考える",question:QUESTIONS["疑問"],photo:null});
+    save();toast("問いをライフログに残しました。「記録」タブで見られます。");
+  });
+}
+
 /* ============ 週次分析 ============ */
 function logsOfWeek(w){return state.logs.filter(function(l){return weekOfDay(dayOfDate(l.createdAt))===w})}
+function emotionWeekSummary(w){
+  var notes=emotionNotesOfWeek(w);
+  if(!notes.length)return "今週の感情観察の記録はありませんでした。";
+  var wc={};
+  notes.forEach(function(n){(n.emotions||[]).forEach(function(e){wc[e]=(wc[e]||0)+1})});
+  var top=Object.keys(wc).sort(function(a,b){return wc[b]-wc[a]}).slice(0,3).join("、");
+  var avg=Math.round(notes.reduce(function(a,n){return a+n.intensity},0)/notes.length*10)/10;
+  return "感情観察 "+notes.length+"件。よく現れた言葉："+top+"。強さの平均 "+avg+"/10。最新の受け止め："+(notes[notes.length-1].reflection||"");
+}
 function analyzeWeek(w){
   var logs=logsOfWeek(w),prev=logsOfWeek(w-1);
   if(logs.length<3)return null;
@@ -552,7 +775,8 @@ function analyzeWeek(w){
     ["8. 次週に試すべき実験","今週の記録から1つだけ選ぶなら："+
       (cats["疑問"]?"疑問「"+cats["疑問"][0].summary+"」を、調べる・聞く・試すのどれかで一歩進める。"
       :cats["アイデア"]?"アイデア「"+cats["アイデア"][0].summary+"」を30分で試せる形にする。"
-      :"予想外の体験ジェネレーターで1つ引き、やさしいものから試す。")]
+      :"予想外の体験ジェネレーターで1つ引き、やさしいものから試す。")],
+    ["9. 感情の観察",emotionWeekSummary(w)]
   ];
   var compare="前週（第"+(w-1)+"週）は記録"+prev.length+"件"+(prevCounts?"（"+prevCounts+"）":"")+
     "、今週は"+logs.length+"件（"+catCounts+"）です。件数の増減で良し悪しは決めません。";
@@ -837,6 +1061,12 @@ function bindGrowth(){
 }
 
 /* ============ 総括レポート ============ */
+function topEmotionWords(){
+  var wc={};
+  state.emotionNotes.forEach(function(n){(n.emotions||[]).forEach(function(e){wc[e]=(wc[e]||0)+1})});
+  var top=Object.keys(wc).sort(function(a,b){return wc[b]-wc[a]}).slice(0,5);
+  return top.length?top.join("、"):"—";
+}
 function buildReport(){
   var info=todayInfo();
   var logs=state.logs;
@@ -873,6 +1103,12 @@ function buildReport(){
   "## 8. 自分でも気づいていなかった可能性\n"+
     lines([].concat(catList("偶然の出来事"),catList("挑戦")),"偶然・挑戦の記録がまだありません。")+
     "\n\n4領域の自己評価の変化：\n"+growthText+"\n\n"+
+  "## 感情の観察\n"+
+    (state.emotionNotes.length?
+      "- 感情観察："+state.emotionNotes.length+"件\n"+
+      "- よく現れた言葉："+topEmotionWords()+"\n"+
+      state.emotionNotes.slice(-5).map(function(n){return "- "+emotionNoteText(n).split("\n").join(" ／ ")}).join("\n")
+      :"- 感情観察の記録がまだありません。")+"\n\n"+
   "## 9. 次の3年間の人生戦略\n"+
     "- 続けること：（記録を読み返して、ここに書く）\n"+
     "- やめること：（記録を読み返して、ここに書く）\n"+
@@ -977,9 +1213,9 @@ function bindData(){
 }
 
 /* ============ 描画 ============ */
-var RENDER={home:viewHome,log:viewLog,analysis:viewAnalysis,quest:viewQuest,exp:viewExp,
+var RENDER={home:viewHome,log:viewLog,emotion:viewEmotion,analysis:viewAnalysis,quest:viewQuest,exp:viewExp,
   project:viewProject,economy:viewEconomy,growth:viewGrowth,report:viewReport,data:viewData};
-var BIND={log:bindLog,analysis:bindAnalysis,quest:bindQuest,exp:bindExp,
+var BIND={log:bindLog,emotion:bindEmotion,analysis:bindAnalysis,quest:bindQuest,exp:bindExp,
   project:bindProject,economy:bindEconomy,growth:bindGrowth,report:bindReport,data:bindData};
 function render(){
   var main=document.getElementById("main");
@@ -1002,6 +1238,33 @@ function render(){
       ui.photoData=l&&l.photo?l.photo:null;
       if(currentView!=="log")go("log");else render();
       window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+  main.querySelectorAll("[data-copy-emo]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var n=state.emotionNotes.filter(function(x){return x.id===b.getAttribute("data-copy-emo")})[0];
+      if(!n)return;
+      if(navigator.clipboard)navigator.clipboard.writeText(emotionNoteText(n)).then(function(){toast("観察の記録をコピーしました。")});
+      else toast("このブラウザではコピーできません。");
+    });
+  });
+  main.querySelectorAll("[data-edit-emo]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var n=state.emotionNotes.filter(function(x){return x.id===b.getAttribute("data-edit-emo")})[0];
+      if(!n)return;
+      ui.editingEmotion=n.id;
+      ui.emotionBody=(n.body||[]).slice();
+      ui.emotionWords=(n.emotions||[]).slice();
+      ui.emotionIntensity=n.intensity;
+      ui.emoTrigger=n.trigger||"";ui.emoNeed=n.need||"";ui.emoBodyFree=n.bodyFree||"";
+      if(currentView!=="emotion")go("emotion");else render();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+  main.querySelectorAll("[data-del-emo]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.emotionNotes=state.emotionNotes.filter(function(n){return n.id!==b.getAttribute("data-del-emo")});
+      save();renderHero();render();toast("観察を削除しました。");
     });
   });
 }
